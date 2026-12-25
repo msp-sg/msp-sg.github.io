@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /assets/private/
+
+Sitemap: https://www.msp.com.sg/sitemap.xml
+
+# Crawl delay to be respectful to server
+Crawl-delay: 1
+
+# Specify clean parameters for Google
+Clean-param: utm_source&utm_medium&utm_campaign

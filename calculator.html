@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSP ROI &amp; Fuel Savings Calculator | Molecular Science Products Singapore</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="description" content="Broad-based MSP ROI &amp; fuel savings calculator for cars, trucks, excavators, pilot boats, ships, bunkers, heavy marine and stationary industrial machinery. Estimates Engine Formulation baseline savings.">
+    <meta name="keywords" content="MSP calculator, ROI calculator, fuel savings calculator, Engine Formulation, wear reduction, maintenance savings, molecular treatment Singapore">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.msp.com.sg/calculator.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MSP ROI &amp; Fuel Savings Calculator">
+    <meta property="og:description" content="Broad-based indicative estimate of fuel, wear and overhaul savings using MSP Engine Formulation.">
+    <meta property="og:image" content="https://www.msp.com.sg/logo.webp">
+    <meta property="og:url" content="https://www.msp.com.sg/calculator.html">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "MSP ROI & Fuel Savings Calculator",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "url": "https://www.msp.com.sg/calculator.html",
+        "description": "Broad-based calculator estimating baseline fuel, wear and overhaul savings from MSP Engine Formulation molecular metal treatment.",
+        "provider": {
+            "@type": "Organization",
+            "name": "Molecular Science Products Pte Ltd",
+            "url": "https://www.msp.com.sg"
+        }
+    }
+    </script>
+
+    <!-- Calculator-specific styles (scoped to .calc-scope) -->
+    <style>
+        .calc-scope { color: #1e2a3e; }
+        .calc-scope .grid-2col {
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 2rem;
+            align-items: start;
+            margin-bottom: 1.5rem;
+        }
+        .calc-scope .input-section {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 1.6rem 1.8rem 1.5rem;
+            border: 1px solid #e6edf5;
+        }
+        .calc-scope .section-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #5b7a9a;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .calc-scope .input-group { margin-bottom: 1.3rem; }
+        .calc-scope .input-group:last-child { margin-bottom: 0; }
+        .calc-scope .input-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.45rem;
+            font-weight: 600;
+            color: #1e2a3e;
+            font-size: 0.88rem;
+        }
+        .calc-scope .input-label span:first-child i {
+            color: #2a5bc5;
+            margin-right: 0.55rem;
+            width: 1.1rem;
+            text-align: center;
+        }
+        .calc-scope .input-value {
+            background: white;
+            padding: 0.15rem 0.7rem;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #1a3a8f;
+            border: 1px solid #d0e0f0;
+            font-size: 0.86rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .calc-scope select {
+            width: 100%;
+            padding: 0.65rem 0.8rem;
+            border-radius: 12px;
+            border: 1.5px solid #d0e0f0;
+            background: white;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1a3a8f;
+            cursor: pointer;
+            outline: none;
+        }
+        .calc-scope select:focus { border-color: #2a5bc5; }
+
+        .calc-scope .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #1a7a3a;
+            display: inline-block;
+            animation: calcPulse 2s infinite;
+        }
+        .calc-scope .live-dot.amber { background: #c07a00; animation: none; }
+        .calc-scope .live-dot.offline { background: #c0392b; animation: none; }
+        @keyframes calcPulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+        .calc-scope input[type="range"] {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            background: #d9e4f0;
+            border-radius: 10px;
+            outline: none;
+            margin: 0.4rem 0 0.1rem;
+        }
+        .calc-scope input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            background: #1a3a8f;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(26, 58, 143, 0.25);
+            border: 2px solid white;
+            transition: 0.1s;
+        }
+        .calc-scope input[type="range"]::-webkit-slider-thumb:hover {
+            background: #2a5bc5;
+            transform: scale(1.1);
+        }
+        .calc-scope input[type="range"]::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            background: #1a3a8f;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 4px 8px rgba(26, 58, 143, 0.25);
+        }
+
+        .calc-scope .preset-row {
+            display: flex;
+            gap: 0.45rem;
+            margin-bottom: 1.1rem;
+            flex-wrap: wrap;
+        }
+        .calc-scope .preset-btn {
+            flex: 1;
+            min-width: 92px;
+            padding: 0.55rem 0.4rem;
+            border-radius: 14px;
+            border: 1.5px solid #d0e0f0;
+            background: white;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #1e2a3e;
+            transition: all 0.15s;
+            text-align: center;
+            line-height: 1.25;
+        }
+        .calc-scope .preset-btn strong { display: block; font-size: 0.88rem; color: #1a3a8f; }
+        .calc-scope .preset-btn span { font-size: 0.62rem; color: #7a8f9f; font-weight: 500; }
+        .calc-scope .preset-btn:hover { border-color: #2a5bc5; }
+        .calc-scope .preset-btn.active {
+            background: #eef2ff;
+            border-color: #1a3a8f;
+            box-shadow: 0 0 0 1px #1a3a8f inset;
+        }
+        .calc-scope .preset-btn.active strong { color: #1a3a8f; }
+        .calc-scope .custom-slider-wrap { display: none; }
+        .calc-scope .custom-slider-wrap.show { display: block; }
+
+        .calc-scope .currency-toggle {
+            display: inline-flex;
+            background: white;
+            border-radius: 40px;
+            border: 1px solid #d0e0f0;
+            padding: 0.2rem;
+            margin-bottom: 0.6rem;
+        }
+        .calc-scope .currency-toggle button {
+            border: none;
+            background: transparent;
+            padding: 0.35rem 0.9rem;
+            border-radius: 40px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.78rem;
+            color: #5b7a9a;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .calc-scope .currency-toggle button.active { background: #1a3a8f; color: white; }
+        .calc-scope .fx-note {
+            font-size: 0.68rem;
+            color: #5b7a9a;
+            margin-bottom: 1rem;
+        }
+
+        .calc-scope .fuel-type-toggle {
+            display: inline-flex;
+            background: white;
+            border-radius: 40px;
+            border: 1px solid #d0e0f0;
+            padding: 0.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .calc-scope .fuel-type-toggle button {
+            border: none;
+            background: transparent;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: #5b7a9a;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .calc-scope .fuel-type-toggle button.active { background: #2a5bc5; color: white; }
+
+        .calc-scope .caveat-box {
+            margin-top: 0.55rem;
+            padding: 0.65rem 0.8rem;
+            background: #fff8e6;
+            border: 1px solid #f0d98c;
+            border-radius: 10px;
+            font-size: 0.69rem;
+            color: #7a5f1a;
+            line-height: 1.48;
+            display: flex;
+            gap: 0.45rem;
+            align-items: flex-start;
+        }
+        .calc-scope .caveat-box i { color: #c07a00; margin-top: 0.15rem; flex-shrink: 0; }
+        .calc-scope .caveat-box em { font-style: italic; }
+
+        .calc-scope .derived-box {
+            margin-top: 0.8rem;
+            padding: 0.85rem 1rem;
+            background: #f0f7ff;
+            border: 1px solid #b8d1e9;
+            border-radius: 12px;
+            font-size: 0.76rem;
+            color: #1e2a3e;
+            line-height: 1.5;
+        }
+        .calc-scope .derived-box strong { color: #1a3a8f; }
+        .calc-scope .derived-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #1a3a8f;
+            margin-bottom: 0.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .calc-scope .optional-box {
+            margin-top: 1.2rem;
+            padding-top: 1.2rem;
+            border-top: 1px dashed #d0e0f0;
+        }
+        .calc-scope .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+        }
+        .calc-scope .toggle-row label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #1e2a3e;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            cursor: pointer;
+        }
+        .calc-scope .toggle-row i { color: #2a5bc5; }
+        .calc-scope .switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 22px;
+        }
+        .calc-scope .switch input { opacity: 0; width: 0; height: 0; }
+        .calc-scope .slider-switch {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: #cbd8e6;
+            transition: .2s;
+            border-radius: 22px;
+        }
+        .calc-scope .slider-switch:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            transition: .2s;
+            border-radius: 50%;
+        }
+        .calc-scope .switch input:checked + .slider-switch { background: #1a3a8f; }
+        .calc-scope .switch input:checked + .slider-switch:before { transform: translateX(18px); }
+        .calc-scope .optional-fields { display: none; }
+        .calc-scope .optional-fields.show { display: block; }
+
+        .calc-scope .results-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .calc-scope .result-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.35rem 1.5rem;
+            box-shadow: 0 8px 18px -6px rgba(26, 58, 143, 0.08);
+            border: 1px solid #e6edf5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s;
+        }
+        .calc-scope .result-card.highlight {
+            background: linear-gradient(145deg, #f0f7ff, #e5f0fa);
+            border-color: #b8d1e9;
+            border-left: 6px solid #1a3a8f;
+        }
+        .calc-scope .result-card.loss {
+            background: #fff7f7;
+            border-color: #f5c6cb;
+            border-left: 6px solid #c0392b;
+        }
+        .calc-scope .result-label {
+            font-weight: 600;
+            color: #1e2a3e;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+        .calc-scope .result-label i {
+            color: #2a5bc5;
+            font-size: 1.1rem;
+            width: 1.6rem;
+            text-align: center;
+        }
+        .calc-scope .result-card.loss .result-label i { color: #c0392b; }
+        .calc-scope .result-amount { text-align: right; }
+        .calc-scope .result-value {
+            font-weight: 800;
+            font-size: 1.45rem;
+            color: #1a3a8f;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+        .calc-scope .result-value.negative { color: #c0392b; }
+        .calc-scope .result-sub {
+            font-size: 0.7rem;
+            color: #5b7a9a;
+            font-weight: 500;
+            margin-top: 0.2rem;
+        }
+        .calc-scope .result-sub.negative { color: #c0392b; }
+        .calc-scope .currency {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #5b7a9a;
+            margin-right: 0.15rem;
+        }
+        .calc-scope .currency.negative { color: #c0392b; }
+
+        .calc-scope .metrics-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem 1.6rem;
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 1rem 1.3rem;
+            margin-top: 0.8rem;
+            border: 1px solid #e6edf5;
+            justify-content: space-between;
+        }
+        .calc-scope .metric-item {
+            display: flex;
+            align-items: baseline;
+            gap: 0.45rem;
+            font-size: 0.82rem;
+            color: #1e2a3e;
+        }
+        .calc-scope .metric-item i { color: #2a5bc5; width: 1.1rem; font-size: 0.88rem; }
+        .calc-scope .metric-item strong { color: #1a3a8f; font-weight: 700; }
+
+        .calc-scope .footnote {
+            margin-top: 1.5rem;
+            font-size: 0.74rem;
+            color: #7a8f9f;
+            text-align: left;
+            border-top: 1px solid #dfe9f2;
+            padding-top: 1.2rem;
+            line-height: 1.55;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        .calc-scope .footnote p { display: flex; gap: 0.5rem; align-items: flex-start; }
+        .calc-scope .footnote i { color: #2a5bc5; margin-top: 0.15rem; }
+        .calc-scope .footnote strong { color: #1e2a3e; }
+        .calc-scope .badge-validated {
+            display: inline-block;
+            background: #e6f7ec;
+            color: #1a7a3a;
+            font-weight: 700;
+            font-size: 0.62rem;
+            padding: 0.12rem 0.45rem;
+            border-radius: 20px;
+            letter-spacing: 0.02em;
+            margin-left: 0.3rem;
+            vertical-align: middle;
+        }
+        .calc-scope .badge-evidence {
+            display: inline-block;
+            background: #eef2ff;
+            color: #1a3a8f;
+            font-weight: 700;
+            font-size: 0.62rem;
+            padding: 0.12rem 0.45rem;
+            border-radius: 20px;
+            letter-spacing: 0.02em;
+            margin-left: 0.3rem;
+            vertical-align: middle;
+        }
+        .calc-scope .attribution a { color: #2a5bc5; font-weight: 600; text-decoration: underline; }
+        .calc-scope .reset-live { color: #2a5bc5; font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+        /* Broad-based disclaimer & side note */
+        .calc-disclaimer {
+            background: #eef4ff;
+            border: 1px solid #c5daf5;
+            border-left: 5px solid #1a3a8f;
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.84rem;
+            line-height: 1.55;
+            color: #1e2a3e;
+        }
+        .calc-disclaimer strong { color: #1a3a8f; }
+
+        .calc-side-note {
+            background: #f8fafc;
+            border: 1px solid #e6edf5;
+            border-radius: 18px;
+            padding: 1.25rem 1.4rem;
+            margin-top: 1.5rem;
+            font-size: 0.82rem;
+            line-height: 1.55;
+            color: #1e2a3e;
+        }
+        .calc-side-note h3 {
+            font-size: 1rem;
+            margin-bottom: 0.6rem;
+            color: #1a3a8f;
+        }
+        .calc-side-note ul {
+            margin: 0.5rem 0 0.75rem 1.1rem;
+        }
+        .calc-side-note li { margin-bottom: 0.4rem; }
+
+        /* Glossary / acronyms */
+        .acronym-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 0.55rem 1.2rem;
+            margin-top: 0.6rem;
+            font-size: 0.76rem;
+            color: #4a5f75;
+        }
+        .acronym-item strong {
+            color: #1a3a8f;
+            display: inline-block;
+            min-width: 58px;
+        }
+
+        @media (max-width: 820px) {
+            .calc-scope .grid-2col { grid-template-columns: 1fr; gap: 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER:START -->
+<div class="sticky-header">
+    <div class="header-inner">
+        <img src="logo.webp" alt="MSP Molecular Science Products Logo" class="small-logo" width="416" height="83" loading="eager">
+        <div class="nav-tabs">
+            <a href="index.html" class="nav-tab">Home</a>
+            <a href="product.html" class="nav-tab">Products</a>
+            <a href="application.html" class="nav-tab">Applications</a>
+            <a href="testimonials.html" class="nav-tab">Testimonials</a>
+            <a href="demo.html" class="nav-tab">Demo</a>
+            <a href="calculator.html" class="nav-tab active" aria-current="page">Calculator</a>
+            <a href="contact.html" class="nav-tab">Contact</a>
+        </div>
+    </div>
+</div>
+<!-- HEADER:END -->
+
+<div class="container">
+    <h1>ROI &amp; Fuel Savings Calculator</h1>
+    <div class="intro-text">
+        <p>Broad-based indicative estimate of potential fuel, wear and overhaul savings using MSP Engine Formulation (EF) across cars, trucks, heavy plant, marine vessels and stationary equipment.</p>
+    </div>
+
+    <div class="calc-disclaimer">
+        <strong>Broad-based screening estimate — not a quotation or performance guarantee.</strong><br>
+        This calculator uses standardised equipment presets, published Singapore retail prices, and validated pilot / conservative assumptions to show the <em>order of magnitude</em> of potential savings. Actual results depend on your specific engine/equipment model, sump capacity, age and baseline wear, duty cycle, load profile, fuel grade, service/PMS schedule, operating environment, and whether Engine Formulation alone or the full MSP product range is applied.
+        <strong>Every fleet or plant should undergo an in-depth MSP study</strong> (baseline measurement, duty-cycle audit and controlled trial) to tailor the exact configuration and confirm your real ROI.
+    </div>
+
+    <div class="section">
+        <div class="calc-scope">
+            <div class="grid-2col">
+                <!-- LEFT: INPUTS -->
+                <div class="input-section">
+                    <div class="currency-toggle" id="currencyToggle">
+                        <button data-currency="SGD" class="active">S$ SGD</button>
+                        <button data-currency="MYR">RM MYR</button>
+                    </div>
+                    <div class="fx-note" id="fxNote">MSP treatment priced from SG retail list · FX: loading live mid-rate…</div>
+
+                    <div class="section-title"><i class="fas fa-industry"></i> Equipment type &amp; baseline</div>
+
+                    <div class="input-group">
+                        <div class="input-label">
+                            <span><i class="fas fa-list"></i> Select equipment</span>
+                        </div>
+                        <select id="equipSelect" aria-label="Equipment type">
+                            <option value="pilot" selected>Pilot Boat / Tug (HR mode · 25L sump · 19L SKU)</option>
+                            <option value="car">Car / SUV (KM mode · 4–5L sump · 473ml SKU)</option>
+                            <option value="truck">Truck / Lorry (HR mode · 30L sump · 19L SKU)</option>
+                            <option value="excavator">Excavator / Heavy Plant (HR mode · 40L sump · 19L SKU)</option>
+                            <option value="bunker">Bunker / Cargo Ship (HR mode · 100L sump · 19L SKU)</option>
+                            <option value="heavy_marine">Heavy Marine Main Engine (HR mode · 300L sump · 19L SKU)</option>
+                            <option value="genset">Stationary Genset / Industrial (HR mode · 50L sump · 19L SKU)</option>
+                            <option value="custom">Custom (HR mode · adjustable sump)</option>
+                        </select>
+                    </div>
+
+                    <div class="section-title" style="margin-top: 1.2rem;"><i class="fas fa-sliders-h"></i> Efficiency &amp; wear scenario</div>
+                    <div class="preset-row" id="presetRow">
+                        <button class="preset-btn active" data-scenario="moving">
+                            <strong>8.86% / 20%</strong>
+                            <span>Moving asset<br>Pilot-validated</span>
+                        </button>
+                        <button class="preset-btn" data-scenario="quarry">
+                            <strong>10% / 35%</strong>
+                            <span>Quarry / Heavy<br>Field-supported</span>
+                        </button>
+                        <button class="preset-btn" data-scenario="stationary">
+                            <strong>13% / 20%</strong>
+                            <span>Stationary<br>Modelled, untested</span>
+                        </button>
+                        <button class="preset-btn" data-scenario="custom">
+                            <strong>Custom</strong>
+                            <span>Adjust both</span>
+                        </button>
+                    </div>
+
+                    <div class="input-group custom-slider-wrap" id="customSliderWrap">
+                        <div class="input-label">
+                            <span><i class="fas fa-percent"></i> Custom fuel improvement</span>
+                            <span class="input-value" id="improvementValue">20.0%</span>
+                        </div>
+                        <input type="range" id="improvementSlider" min="0" max="20" value="20" step="0.1">
+                        <div style="font-size:0.68rem; color:#7a8f9f; margin-top:0.25rem;">
+                            <i class="fas fa-flag" style="color:#1a7a3a;"></i> 8.86% = SP05 pilot floor &nbsp;·&nbsp;
+                            <i class="fas fa-arrow-up" style="color:#c0392b;"></i> 20% = deck ceiling
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-label">
+                            <span><i class="fas fa-truck-moving"></i> Fleet / equipment count</span>
+                            <span class="input-value" id="fleetValue">15 units</span>
+                        </div>
+                        <input type="range" id="fleetSlider" min="1" max="200" value="15" step="1">
+                    </div>
+
+                    <!-- KM MODE (Car/SUV) -->
+                    <div id="kmModeGroup">
+                        <div class="input-group">
+                            <div class="input-label">
+                                <span><i class="fas fa-road"></i> Annual distance / unit</span>
+                                <span class="input-value" id="distanceValue">20,000 km</span>
+                            </div>
+                            <input type="range" id="distanceSlider" min="5000" max="150000" value="20000" step="1000">
+                        </div>
+                        <div class="input-group">
+                            <div class="input-label">
+                                <span><i class="fas fa-gas-pump"></i> Fuel consumption (L/100km)</span>
+                                <span class="input-value" id="fuelConsValue">8.5 L/100km</span>
+                            </div>
+                            <input type="range" id="fuelConsSlider" min="3" max="30" value="8.5" step="0.5">
+                        </div>
+                        <div class="input-group">
+                            <div class="input-label">
+                                <span><i class="fas fa-wrench"></i> Service interval (KM)</span>
+                                <span class="input-value" id="serviceKmValue">10,000 km</span>
+                            </div>
+                            <input type="range" id="serviceKmSlider" min="5000" max="20000" value="10000" step="1000">
+                        </div>
+                    </div>
+
+                    <!-- HR MODE (Marine / Industrial / Others) -->
+                    <div id="hrModeGroup">
+                        <div class="input-group">
+                            <div class="input-label">
+                                <span><i class="fas fa-clock"></i> Annual running hours / unit</span>
+                                <span class="input-value" id="hoursValue">6,000 HR</span>
+                            </div>
+                            <input type="range" id="hoursSlider" min="500" max="8760" value="6000" step="100">
+                        </div>
+                        <div class="input-group">
+                            <div class="input-label">
+                                <span><i class="fas fa-fire"></i> Fuel burn (L/hr)</span>
+                                <span class="input-value" id="fuelBurnValue">10.0 L/hr</span>
+                            </div>
+                            <input type="range" id="fuelBurnSlider" min="1" max="200" value="10" step="0.5">
+                        </div>
+                        <div class="input-group">
+                            <div class="input-label">
+                                <span><i class="fas fa-calendar-check"></i> PMS service interval (HR)</span>
+                                <span class="input-value" id="pmsIntervalValue">500 HR</span>
+                            </div>
+                            <input type="range" id="pmsIntervalSlider" min="250" max="1000" value="500" step="50">
+                        </div>
+                        <div class="input-group">
+                            <div class="input-label">
+                                <span><i class="fas fa-oil-can"></i> Sump capacity (L)</span>
+                                <span class="input-value" id="sumpValue">25 L</span>
+                            </div>
+                            <input type="range" id="sumpSlider" min="5" max="600" value="25" step="5">
+                            <div style="font-size:0.68rem; color:#7a8f9f; margin-top:0.25rem;">
+                                Engine Formulation dose = 10% of sump volume per service, priced on 19 L pail rate (S$83.97/L).
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fuel price -->
+                    <div class="input-group" style="margin-top: 1rem;">
+                        <div class="input-label">
+                            <span><i class="fas fa-dollar-sign"></i> Live fuel price</span>
+                            <span class="input-value" id="fuelPriceValue">
+                                <span class="live-dot" id="liveDot"></span>
+                                <span id="fuelPriceText">S$ 4.00 / L</span>
+                            </span>
+                        </div>
+                        <div class="fuel-type-toggle" id="fuelTypeToggle">
+                            <button data-fuel="diesel" class="active">Diesel</button>
+                            <button data-fuel="petrol">Petrol</button>
+                        </div>
+                        <input type="range" id="fuelPriceSlider" min="1.50" max="6.00" value="4.00" step="0.01">
+                        <div style="font-size:0.68rem; color:#7a8f9f; margin-top:0.25rem;" id="liveStatus">
+                            <i class="fas fa-sync-alt fa-spin"></i> fetching live price…
+                        </div>
+                        <div class="caveat-box">
+                            <i class="fas fa-info-circle"></i>
+                            <span><strong>Price may not match your actual rate.</strong> Live feed returns one diesel and one petrol figure per country — may not reflect your exact grade (95 vs 98 RON) or contract price. Drag slider if wrong.</span>
+                        </div>
+                    </div>
+
+                    <!-- Derived EF treatment cost -->
+                    <div class="derived-box" id="derivedBox">
+                        <div class="derived-title"><i class="fas fa-flask"></i> Derived Engine Formulation (EF) treatment cost</div>
+                        <div id="derivedText">
+                            Calculating…
+                        </div>
+                    </div>
+
+                    <div class="section-title" style="margin-top: 1.5rem;"><i class="fas fa-wrench"></i> Maintenance &amp; overhaul savings</div>
+
+                    <div class="input-group">
+                        <div class="input-label">
+                            <span><i class="fas fa-cogs"></i> Annual maintenance provision / unit</span>
+                            <span class="input-value" id="maintProvisionValue">S$ 4,000 / yr</span>
+                        </div>
+                        <input type="range" id="maintProvisionSlider" min="0" max="100000" value="4000" step="500">
+                        <div style="font-size:0.68rem; color:#7a8f9f; margin-top:0.25rem;">
+                            Routine parts, filters &amp; labour. <em>Exclude major overhauls if enabled below.</em>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-label">
+                            <span><i class="fas fa-shield-alt"></i> Expected wear-related cost reduction</span>
+                            <span class="input-value" id="wearReductionValue">20%</span>
+                        </div>
+                        <input type="range" id="wearReductionSlider" min="0" max="65" value="20" step="1">
+                        <div style="font-size:0.68rem; color:#7a8f9f; margin-top:0.25rem;">
+                            <i class="fas fa-flag" style="color:#1a7a3a;"></i> 20% = conservative default &nbsp;·&nbsp;
+                            <i class="fas fa-arrow-up" style="color:#c0392b;"></i> 65% = deck ceiling (~63% Karimun quarry field result)<br>
+                            <span style="color:#8a6d1a;">Assumes reasonably maintained equipment treated before severe wear. Lower it for worn/overdue machinery.</span>
+                        </div>
+                        <div class="caveat-box">
+                            <i class="fas fa-info-circle"></i>
+                            <span>
+                                <strong>Evidence-backed, not pilot-validated — condition-dependent.</strong>
+                                <strong>95% wear-rate reduction</strong> is supported by bench load tests (standard synthetic seized at 3×1 kg; +10% MSP ran at 10×1 kg), Saybolt <strong>ASTM D6079 “No scar”</strong>, and oil metal-particle analysis (~300→10–17 ppm).
+                                <strong>Up to 65% maintenance savings</strong> is supported by P.T. Karimun Granite (2 major hydraulic overhauls/month → 0; cost/tonne USD 1.84 → 0.68, ~63%). This calculator defaults to <strong>20–35% cost reduction</strong> because maintenance spend includes fixed servicing, labour and lumpy overhauls. MSP slows wear; it does not restore lost metal.
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="optional-box">
+                        <div class="toggle-row">
+                            <label for="overhaulToggle">
+                                <i class="fas fa-tools"></i> Include avoided major overhauls / dry-docking
+                            </label>
+                            <label class="switch">
+                                <input type="checkbox" id="overhaulToggle">
+                                <span class="slider-switch"></span>
+                            </label>
+                        </div>
+                        <div class="optional-fields" id="overhaulFields">
+                            <div class="input-group">
+                                <div class="input-label">
+                                    <span><i class="fas fa-calendar-times"></i> Major overhauls / yr (fleet-wide)</span>
+                                    <span class="input-value" id="overhaulCountValue">2 / yr</span>
+                                </div>
+                                <input type="range" id="overhaulCountSlider" min="0" max="24" value="2" step="1">
+                            </div>
+                            <div class="input-group">
+                                <div class="input-label">
+                                    <span><i class="fas fa-file-invoice-dollar"></i> Cost per overhaul / dry-dock</span>
+                                    <span class="input-value" id="overhaulCostValue">S$ 25,000</span>
+                                </div>
+                                <input type="range" id="overhaulCostSlider" min="1000" max="500000" value="25000" step="1000">
+                            </div>
+                            <div class="input-group">
+                                <div class="input-label">
+                                    <span><i class="fas fa-percentage"></i> Reduction in overhauls</span>
+                                    <span class="input-value" id="overhaulRedValue">100%</span>
+                                </div>
+                                <input type="range" id="overhaulRedSlider" min="0" max="100" value="100" step="5">
+                                <div style="font-size:0.66rem; color:#7a8f9f;">Karimun Granite recorded 2 major overhauls/month → 0 during treatment.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: RESULTS -->
+                <div class="results-section">
+                    <div class="result-card">
+                        <div class="result-label"><i class="fas fa-file-invoice"></i> Current annual fuel cost</div>
+                        <div class="result-amount">
+                            <span class="currency" id="cur1">S$</span><span class="result-value" id="currentCost">3,600,000</span>
+                        </div>
+                    </div>
+
+                    <div class="result-card highlight">
+                        <div class="result-label"><i class="fas fa-leaf"></i> Total annual savings</div>
+                        <div class="result-amount">
+                            <span class="currency" id="cur2">S$</span><span class="result-value" id="savingsAmount">330,960</span>
+                            <div class="result-sub" id="savingsBreakdown">Fuel S$318,960 + wear S$12,000</div>
+                        </div>
+                    </div>
+
+                    <div class="result-card" id="monthlyNetCard">
+                        <div class="result-label"><i class="fas fa-chart-line"></i> <span id="monthlyNetLabel">Monthly net savings</span></div>
+                        <div class="result-amount">
+                            <span class="currency" id="cur3">S$</span><span class="result-value" id="monthlyNet">24,431</span>
+                            <div class="result-sub" id="monthlyNetSub">after derived EF treatment cost</div>
+                        </div>
+                    </div>
+
+                    <div class="result-card" id="roiCard">
+                        <div class="result-label"><i class="fas fa-percentage"></i> <span id="roiLabel">Return on investment</span></div>
+                        <div class="result-amount">
+                            <span class="result-value" id="roiPercent">776</span><span id="roiPctSign" style="font-weight:700; font-size:1rem; color:#1a3a8f;">%</span>
+                            <div class="result-sub" id="roiSub">total net / EF treatment spend</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metrics-row">
+                <div class="metric-item">
+                    <i class="fas fa-gas-pump"></i>
+                    <span>Fuel saved: <strong id="fuelSaved">0</strong> L/yr</span>
+                </div>
+                <div class="metric-item">
+                    <i class="fas fa-cloud-sun"></i>
+                    <span>CO₂ reduction: <strong id="co2Reduction">0</strong> t/yr</span>
+                </div>
+                <div class="metric-item">
+                    <i class="fas fa-flask"></i>
+                    <span>EF treatment: <strong id="efCostMetric">S$0</strong>/yr</span>
+                </div>
+                <div class="metric-item">
+                    <i class="fas fa-wrench"></i>
+                    <span>Wear savings: <strong id="wearSavings">S$0</strong>/yr</span>
+                </div>
+                <div class="metric-item" id="overhaulMetric" style="display:none;">
+                    <i class="fas fa-tools"></i>
+                    <span>Avoided overhauls: <strong id="overhaulSavings">S$0</strong>/yr</span>
+                </div>
+                <div class="metric-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Payback: <strong id="paybackPeriod">—</strong> yrs</span>
+                </div>
+            </div>
+
+            <!-- POSITIVE SIDE NOTE -->
+            <div class="calc-side-note">
+                <h3><i class="fas fa-layer-group" style="color:#1a3a8f; margin-right:0.4rem;"></i> Built on one core molecular technology — delivered across four complementary treatments</h3>
+                <p>
+                    This broad-based calculator estimates the baseline opportunity using <strong>Engine Formulation (EF)</strong> alone, because EF has the most standardised fleet-wide metrics (10% of sump oil, pilot-validated fuel efficiency, and bench/field wear data). Every MSP product uses the same positively charged molecular metal-bonding science, targeting different operating surfaces to multiply the overall benefit:
+                </p>
+                <ul>
+                    <li><strong>Engine Formulation (EF):</strong> Bonds permanently to internal oil-lubricated metal surfaces — validated <strong>8.86% average fuel efficiency improvement</strong> on Pilot Boat SP05, up to <strong>95% wear-rate reduction</strong> in bench/oil analysis, and field reports of major overhaul avoidance and up to ~63% maintenance cost reduction (P.T. Karimun Granite).</li>
+                    <li><strong>Fuel Conditioner (FC):</strong> Works inside the fuel system and combustion chamber to promote complete combustion, clean injectors, and neutralise tank water — part of the documented complete-range programme at P.T. Karimun Granite; delivers its clearest incremental gains on stationary plant and constant-load fuel systems.</li>
+                    <li><strong>EP-2 Lithium Complex Grease:</strong> Protects bearings, shafts and exposed drivetrain components under extreme load and moisture — Trelleborg reported <strong>101 → 68 kWh (~33% power reduction)</strong>, lower temperature (50→38°C) and lower noise (97→89 dB) when combining EF and EP-2 Grease on heavy mills; FACI also reported reduced motor-bearing noise and vibration.</li>
+                    <li><strong>Penetrating Lubricant (PL):</strong> Penetrates, cleans and shields exposed moving parts (rack &amp; pinion, linkages, chains, bearings) — FACI reported smoother gliding in powdery environments and reduced maintenance overtime.</li>
+                </ul>
+                <p style="margin-bottom:0;">
+                    <strong>Because each fleet’s equipment mix, duty cycle and exposed vs. internal friction points differ, the optimal product combination and projected full-range savings are best tailored through an in-depth MSP study.</strong>
+                </p>
+            </div>
+
+            <div class="footnote">
+                <p>
+                    <i class="fas fa-check-circle"></i>
+                    <span><strong>8.86% fuel default is pilot-validated.</strong> From MSP's validated pilot study on <strong>Pilot Boat SP05 (Johor Port, Mar–Oct 2025)</strong>: 8.86% average fuel efficiency improvement during active treatment, 10.85% peak, +2.89% residual carryover after 11 days — using Engine Formulation at 500-hour services. Corroborated by <strong>SMC Marine (6 tugboats, 2010)</strong> reporting 7–8% savings/efficiency improvement and lower vibration, noise, smoke and temperature. <span class="badge-validated">PILOT PROVEN</span></span>
+                </p>
+                <p>
+                    <i class="fas fa-water"></i>
+                    <span><strong>Why the pilot boat is a conservative floor:</strong> a moving vessel is subject to sea state, load variation, hull fouling, ambient temperature and operator behaviour — uncontrolled variables absent in stationary plant. Stationary machinery with fixed duty cycles typically sees equal or greater benefit. The 13% stationary fuel default is a <strong>modelled assumption, not a pilot-validated figure</strong>.</span>
+                </p>
+                <p>
+                    <i class="fas fa-wrench"></i>
+                    <span><strong>Wear &amp; overhaul evidence trail.</strong> <em>Technical wear-rate:</em> bench load test (standard synthetic seized at 3×1 kg; +10% MSP normal at 10×1 kg), Saybolt lab <strong>ASTM D6079 “No scar”</strong> lubricity certificate (2011), and used-oil metal particles (~300→10–17 ppm). <em>Field maintenance:</em> <strong>P.T. Karimun Granite / Hong Leong Asia</strong> recorded 2 major hydraulic engine overhauls/month → 0 and maintenance cost per tonne USD 1.84 → 0.68 (~63% reduction). <em>Grease/penetrating:</em> FACI Asia (2012) and Trelleborg (2017) reported smoother operation, lower noise/vibration/heat and extended lubricant intervals. <span class="badge-evidence">EVIDENCE-BACKED</span></span>
+                </p>
+                <p>
+                    <i class="fas fa-clipboard-check"></i>
+                    <span><strong>Wear savings depend on existing state and conditions.</strong> Defaults assume reasonably maintained machinery treated early. MSP slows further wear; it does not restore lost metal. Already-worn, damaged or overhaul-overdue equipment will see materially less — lower the % or zero it out, and treat the benefit as <em>deferred overhaul</em>. For shipping and heavy equipment, one avoided engine overhaul or dry-docking can outweigh many years of fuel savings, but it is a capital-deferral benefit rather than steady monthly cash. The 95% wear figure is a <em>wear-rate/load</em> result, not a 95% maintenance-cost saving.</span>
+                </p>
+                <p>
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span><strong>Ceilings, not guarantees.</strong> “Up to 20%” fuel, “up to 65%” maintenance and “up to 95%” wear-rate are MSP upper bounds, not validated averages. The validated fuel figure is <strong>8.86%</strong> on SP05. Results vary with equipment type, duty cycle, operating conditions, baseline wear and service interval.</span>
+                </p>
+                <p>
+                    <i class="fas fa-coins"></i>
+                    <span><strong>ROI</strong> = (annual fuel + wear + avoided overhaul savings − annual EF treatment cost) ÷ annual EF treatment cost. The SP05 pilot’s <strong>1,119% ROI was fuel-only</strong> (RM828/mo treatment vs RM10,093/mo fuel savings). Including wear/overhaul streams produces a higher figure — which is why they are clearly flagged as condition-dependent and separate from pilot-validated fuel savings.</span>
+                </p>
+                <p>
+                    <i class="fas fa-exchange-alt"></i>
+                    <span><strong>Currency &amp; FX:</strong> MSP EF treatment cost is derived from the 01 Dec 2026 SG retail price list (473 ml bottle S$66.50 for Car/SUV; 19 L pail rate S$83.97/L for all other equipment). When MYR is selected, MSP treatment cost is converted from SGD using a live mid-market FX rate (with fallback 3.45), while the live fuel price is fetched for MY. Only the live fuel price differs by country.</span>
+                </p>
+                <p class="attribution">
+                    <i class="fas fa-database"></i>
+                    <span><strong>Live fuel price data:</strong> <a href="https://openvan.camp/" target="_blank" rel="noopener">OpenVan.camp</a> (CC BY 4.0). Fetched on page load. Feed provides one diesel and one petrol figure per country; grades (92/95/98 RON) and contract rates may differ. Drag slider to override; status switches to “manual” with reset link. Hover status for provider timestamp in SGT.</span>
+                </p>
+            </div>
+
+            <!-- ACRONYM & TERMS REFERENCE -->
+            <div class="footnote" style="border-top: 1px solid #e2e8f0; margin-top: 1.2rem;">
+                <p style="font-weight:700; color:#1a3a8f; font-size:0.82rem; margin-bottom:0.35rem;">
+                    <i class="fas fa-book-open"></i> Acronyms &amp; Terms Reference
+                </p>
+
+                <div style="margin-bottom:0.4rem; font-weight:600; color:#1e2a3e; font-size:0.76rem;">
+                    Acronyms
+                </div>
+                <div class="acronym-grid">
+                    <div class="acronym-item"><strong>MSP</strong> Molecular Science Products</div>
+                    <div class="acronym-item"><strong>EF</strong> Engine Formulation (molecular metal treatment)</div>
+                    <div class="acronym-item"><strong>FC</strong> Fuel Conditioner</div>
+                    <div class="acronym-item"><strong>PL</strong> Penetrating Lubricant</div>
+                    <div class="acronym-item"><strong>EP-2</strong> Extreme Pressure Grade 2 Lithium Complex Grease</div>
+                    <div class="acronym-item"><strong>PMS</strong> Planned Maintenance System</div>
+                    <div class="acronym-item"><strong>ROI</strong> Return on Investment</div>
+                    <div class="acronym-item"><strong>HR</strong> Running Hours</div>
+                    <div class="acronym-item"><strong>KM</strong> Kilometres</div>
+                    <div class="acronym-item"><strong>L/100km</strong> Litres per 100 kilometres</div>
+                    <div class="acronym-item"><strong>L/hr</strong> Litres per hour</div>
+                    <div class="acronym-item"><strong>kWh</strong> Kilowatt-hour</div>
+                    <div class="acronym-item"><strong>SGD / S$</strong> Singapore Dollar</div>
+                    <div class="acronym-item"><strong>MYR / RM</strong> Malaysian Ringgit</div>
+                    <div class="acronym-item"><strong>FX</strong> Foreign Exchange</div>
+                    <div class="acronym-item"><strong>SGT</strong> Singapore Time (UTC+8)</div>
+                    <div class="acronym-item"><strong>ASTM</strong> American Society for Testing and Materials</div>
+                    <div class="acronym-item"><strong>PPM</strong> Parts per Million</div>
+                    <div class="acronym-item"><strong>CO₂</strong> Carbon Dioxide</div>
+                    <div class="acronym-item"><strong>OEM</strong> Original Equipment Manufacturer</div>
+                    <div class="acronym-item"><strong>CTA</strong> Call to Action</div>
+                </div>
+
+                <div style="margin-top:0.7rem; margin-bottom:0.4rem; font-weight:600; color:#1e2a3e; font-size:0.76rem;">
+                    Terms
+                </div>
+                <div class="acronym-grid">
+                    <div class="acronym-item" style="grid-column: 1 / -1;"><strong>Sump</strong> Ordinary technical word (not an acronym) — the engine or gearbox oil reservoir (oil pan / crankcase). <em>Sump capacity</em> = the volume of oil held during a normal oil change/service (e.g. ~4 L for a car, ~25 L for a pilot boat, ~100 L for a cargo ship). MSP Engine Formulation is dosed at 10% of sump capacity.</div>
+                    <div class="acronym-item" style="grid-column: 1 / -1;"><strong>PMS interval</strong> The scheduled service interval under a vessel or plant’s Planned Maintenance System, measured in running hours (typically minor checks every 250–500 HR; major overhauls every 12,000–24,000 HR depending on engine type).</div>
+                    <div class="acronym-item" style="grid-column: 1 / -1;"><strong>SKU</strong> Stock Keeping Unit — a specific product pack size / code from MSP’s retail price list (e.g. 10401 = Engine Formulation 473 ml; 11901 = Engine Formulation 19 L pail; 12081 = 208 L drum).</div>
+                    <div class="acronym-item" style="grid-column: 1 / -1;"><strong>EF treatment cost</strong> Derived from MSP’s 01 Dec 2026 SGD retail list: <strong>Car / SUV</strong> uses 1 × 473 ml bottle (S$66.50) per service; <strong>all other equipment</strong> uses the 19 L pail rate (S$83.97/L) × 10% of sump volume.</div>
+                    <div class="acronym-item" style="grid-column: 1 / -1;"><strong>Establishment phase</strong> Initial treatment period where servicing follows the existing OEM/PMS schedule (e.g. 10,000 km or 350–500 HR). Interval extension (2–3×) applies only after the treated metal surface reaches stable state.</div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="contact-info" style="margin-top:1.5rem;">
+                <p><strong>Want this tailored to your fleet or plant?</strong><br>
+                Send us your equipment list, duty cycle, and current fuel/maintenance figures — our engineers will help design a baseline study and customised ROI assessment.<br>
+                Email: <a href="mailto:admin@msp.com.sg">admin@msp.com.sg</a> | Tel: +65 6453 0800 | Mobile: +65 8661 3874
+                <a href="https://wa.me/+6586613874?text=Hello%20MSP!%20I%20would%20like%20an%20in-depth%20study%20for%20my%20fleet" class="whatsapp-link" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 Molecular Science Products Pte Ltd. All Rights Reserved.</p>
+    </div>
+</div>
+
+<a href="https://wa.me/6586613874?text=Hello%20MSP!%20I%20have%20a%20question" class="whatsapp-float" id="floatingWhatsApp" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12.032 2.002c-5.524 0-10 4.477-10 10 0 1.78.468 3.522 1.357 5.034l-1.448 5.29 5.424-1.422c1.477.877 3.144 1.342 4.876 1.342 5.523 0 10-4.477 10-10 0-5.523-4.477-10-10-10zM16.5 15.2c-.3.9-.9 1.5-1.6 1.7-.8.2-1.6.2-2.3-.1-.9-.3-1.7-.8-2.6-1.4-.8-.6-1.5-1.3-2-2.2-.4-.7-.7-1.5-.7-2.4 0-.9.3-1.7.9-2.4.3-.3.6-.5 1-.5h.4c.2 0 .4.1.5.3l.8 1.5c.1.2.1.4 0 .6l-.6.8c-.1.2-.2.3-.1.5.4.8 1.1 1.5 1.9 2 .1.1.3.1.5 0l.8-.6c.2-.2.5-.2.7 0l1.5.8c.2.1.3.3.3.5 0 .2 0 .4-.1.6z"/></svg>
+    <span class="tooltip-text">Chat with us</span>
+</a>
+
+<script>
+    // Floating WhatsApp ring
+    (function() {
+        const wa = document.getElementById('floatingWhatsApp');
+        if (!wa) return;
+        let hasInteracted = false, ringInterval = null;
+        function ring() { if (hasInteracted) return; wa.classList.add('wa-ring'); setTimeout(() => wa.classList.remove('wa-ring'), 3600); }
+        function stopRing() { hasInteracted = true; if (ringInterval) clearInterval(ringInterval); wa.classList.remove('wa-ring'); }
+        setTimeout(() => { if (!hasInteracted) ring(); }, 3000);
+        ringInterval = setInterval(() => { if (!hasInteracted) ring(); }, 30000);
+        wa.addEventListener('click', stopRing);
+        wa.addEventListener('mouseenter', stopRing);
+    })();
+</script>
+
+<script>
+    (function () {
+        // DOM refs
+        const equipSelect = document.getElementById('equipSelect');
+        const kmModeGroup = document.getElementById('kmModeGroup');
+        const hrModeGroup = document.getElementById('hrModeGroup');
+
+        const distanceSlider = document.getElementById('distanceSlider');
+        const fuelConsSlider = document.getElementById('fuelConsSlider');
+        const serviceKmSlider = document.getElementById('serviceKmSlider');
+        const hoursSlider = document.getElementById('hoursSlider');
+        const fuelBurnSlider = document.getElementById('fuelBurnSlider');
+        const pmsIntervalSlider = document.getElementById('pmsIntervalSlider');
+        const sumpSlider = document.getElementById('sumpSlider');
+        const fleetSlider = document.getElementById('fleetSlider');
+        const fuelPriceSlider = document.getElementById('fuelPriceSlider');
+        const improvementSlider = document.getElementById('improvementSlider');
+        const maintProvisionSlider = document.getElementById('maintProvisionSlider');
+        const wearReductionSlider = document.getElementById('wearReductionSlider');
+
+        const overhaulToggle = document.getElementById('overhaulToggle');
+        const overhaulCountSlider = document.getElementById('overhaulCountSlider');
+        const overhaulCostSlider = document.getElementById('overhaulCostSlider');
+        const overhaulRedSlider = document.getElementById('overhaulRedSlider');
+        const overhaulFields = document.getElementById('overhaulFields');
+
+        const distanceValue = document.getElementById('distanceValue');
+        const fuelConsValue = document.getElementById('fuelConsValue');
+        const serviceKmValue = document.getElementById('serviceKmValue');
+        const hoursValue = document.getElementById('hoursValue');
+        const fuelBurnValue = document.getElementById('fuelBurnValue');
+        const pmsIntervalValue = document.getElementById('pmsIntervalValue');
+        const sumpValue = document.getElementById('sumpValue');
+        const fleetValue = document.getElementById('fleetValue');
+        const fuelPriceText = document.getElementById('fuelPriceText');
+        const improvementValue = document.getElementById('improvementValue');
+        const maintProvisionValue = document.getElementById('maintProvisionValue');
+        const wearReductionValue = document.getElementById('wearReductionValue');
+        const overhaulCountValue = document.getElementById('overhaulCountValue');
+        const overhaulCostValue = document.getElementById('overhaulCostValue');
+        const overhaulRedValue = document.getElementById('overhaulRedValue');
+
+        const currentCostEl = document.getElementById('currentCost');
+        const savingsAmountEl = document.getElementById('savingsAmount');
+        const savingsBreakdownEl = document.getElementById('savingsBreakdown');
+        const monthlyNetEl = document.getElementById('monthlyNet');
+        const roiPercentEl = document.getElementById('roiPercent');
+
+        const monthlyNetCard = document.getElementById('monthlyNetCard');
+        const monthlyNetLabel = document.getElementById('monthlyNetLabel');
+        const monthlyNetSub = document.getElementById('monthlyNetSub');
+        const roiCard = document.getElementById('roiCard');
+        const roiLabel = document.getElementById('roiLabel');
+        const roiSub = document.getElementById('roiSub');
+        const roiPctSign = document.getElementById('roiPctSign');
+
+        const fuelSavedEl = document.getElementById('fuelSaved');
+        const co2ReductionEl = document.getElementById('co2Reduction');
+        const efCostMetric = document.getElementById('efCostMetric');
+        const wearSavingsEl = document.getElementById('wearSavings');
+        const overhaulMetric = document.getElementById('overhaulMetric');
+        const overhaulSavingsEl = document.getElementById('overhaulSavings');
+        const paybackPeriodEl = document.getElementById('paybackPeriod');
+
+        const cur1 = document.getElementById('cur1');
+        const cur2 = document.getElementById('cur2');
+        const cur3 = document.getElementById('cur3');
+
+        const presetRow = document.getElementById('presetRow');
+        const customSliderWrap = document.getElementById('customSliderWrap');
+        const currencyToggle = document.getElementById('currencyToggle');
+        const fuelTypeToggle = document.getElementById('fuelTypeToggle');
+        const fxNote = document.getElementById('fxNote');
+
+        const liveDot = document.getElementById('liveDot');
+        const liveStatus = document.getElementById('liveStatus');
+        const derivedText = document.getElementById('derivedText');
+
+        // Equipment presets
+        const EQUIP_PRESETS = {
+            pilot: {
+                label: 'Pilot Boat / Tug',
+                mode: 'hr',
+                sump: 25,
+                hours: 6000,
+                fuelBurn: 10,
+                pms: 500,
+                scenario: 'moving'
+            },
+            car: {
+                label: 'Car / SUV',
+                mode: 'km',
+                distance: 20000,
+                fuelCons: 8.5,
+                serviceKm: 10000,
+                scenario: 'moving'
+            },
+            truck: {
+                label: 'Truck / Lorry',
+                mode: 'hr',
+                sump: 30,
+                hours: 3000,
+                fuelBurn: 8,
+                pms: 500,
+                scenario: 'quarry'
+            },
+            excavator: {
+                label: 'Excavator / Heavy Plant',
+                mode: 'hr',
+                sump: 40,
+                hours: 2500,
+                fuelBurn: 12,
+                pms: 500,
+                scenario: 'quarry'
+            },
+            bunker: {
+                label: 'Bunker / Cargo Ship',
+                mode: 'hr',
+                sump: 100,
+                hours: 6000,
+                fuelBurn: 25,
+                pms: 500,
+                scenario: 'moving'
+            },
+            heavy_marine: {
+                label: 'Heavy Marine Main Engine',
+                mode: 'hr',
+                sump: 300,
+                hours: 6000,
+                fuelBurn: 60,
+                pms: 500,
+                scenario: 'moving'
+            },
+            genset: {
+                label: 'Stationary Genset / Industrial',
+                mode: 'hr',
+                sump: 50,
+                hours: 4000,
+                fuelBurn: 15,
+                pms: 500,
+                scenario: 'stationary'
+            },
+            custom: {
+                label: 'Custom',
+                mode: 'hr',
+                sump: 25,
+                hours: 6000,
+                fuelBurn: 10,
+                pms: 500,
+                scenario: 'moving'
+            }
+        };
+
+        // Pricing from 01 Dec 2026 SGD retail list
+        const PRICE = {
+            efCarBottleSGD: 66.50,       // 473 ml SKU
+            efPailPerLSGD: 83.97,        // 19 L pail rate
+            efDose: 0.10                 // 10% of sump
+        };
+
+        let scenario = 'moving';
+        let currency = 'SGD';
+        let fuelType = 'diesel';
+        let priceState = 'loading';
+        let lastFetched = { price: null, rel: null, stale: false };
+        let fxRateSgdToMyr = 3.45;       // live mid-rate overwritten on load
+        let fxLoaded = false;
+
+        const CO2_PER_LITRE = 2.68;
+
+        const SCENARIOS = {
+            moving:     { fuel: 0.0886, wear: 20 },
+            quarry:     { fuel: 0.10,   wear: 35 },
+            stationary: { fuel: 0.13,   wear: 20 }
+        };
+
+        const SYMBOLS = { SGD: 'S$', MYR: 'RM' };
+        const FALLBACK_PRICE = {
+            SGD: { diesel: 4.00, petrol: 3.50 },
+            MYR: { diesel: 4.72, petrol: 3.50 }
+        };
+        const CURRENCY_COUNTRY = { SGD: 'SG', MYR: 'MY' };
+        const STALE_HOURS = 6;
+
+        function formatNumber(num, decimals = 0) {
+            return num.toLocaleString('en-SG', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
+        function formatCurrency(num) {
+            return num.toLocaleString('en-SG', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+        }
+        function gradeLabel() {
+            return fuelType === 'diesel' ? 'Diesel' : 'Petrol';
+        }
+        function getImprovementFactor() {
+            if (scenario === 'custom') return parseFloat(improvementSlider.value) / 100;
+            return SCENARIOS[scenario].fuel;
+        }
+
+        // --- Live FX mid-rate fetch ---
+        async function loadLiveFx() {
+            try {
+                const res = await fetch('https://open.er-api.com/v6/latest/SGD', { cache: 'no-store' });
+                if (!res.ok) throw new Error('FX HTTP ' + res.status);
+                const json = await res.json();
+                if (json && json.rates && json.rates.MYR) {
+                    fxRateSgdToMyr = json.rates.MYR;
+                    fxLoaded = true;
+                    updateFxNote();
+                }
+            } catch (err) {
+                console.warn('Live FX fetch failed, using fallback 3.45:', err);
+                fxLoaded = false;
+                updateFxNote();
+            }
+        }
+        function updateFxNote() {
+            const rateStr = fxRateSgdToMyr.toFixed(3);
+            fxNote.textContent = `MSP treatment priced from SG retail list · FX: 1 SGD = ${rateStr} MYR (${fxLoaded ? 'live mid-rate' : 'fallback'})`;
+        }
+
+        // --- Timestamp helpers ---
+        function parseFetchedAt(fetchedAt) {
+            if (fetchedAt == null) return null;
+            if (typeof fetchedAt === 'number') {
+                return fetchedAt < 1e12 ? new Date(fetchedAt * 1000) : new Date(fetchedAt);
+            }
+            if (typeof fetchedAt === 'string') {
+                const hasTz = /[zZ]|[+-]\d{2}:?\d{2}$/.test(fetchedAt);
+                return new Date(hasTz ? fetchedAt : fetchedAt + 'Z');
+            }
+            return null;
+        }
+        function formatRelativeTime(date) {
+            if (!date || isNaN(date)) return null;
+            const diffMin = Math.round((Date.now() - date.getTime()) / 60000);
+            if (diffMin < 1) return 'just now';
+            if (diffMin < 60) return diffMin + ' min ago';
+            const diffH = Math.round(diffMin / 60);
+            if (diffH < 24) return diffH + 'h ago';
+            return Math.round(diffH / 24) + 'd ago';
+        }
+
+        function renderStatus() {
+            liveDot.classList.remove('amber', 'offline');
+            const symbol = SYMBOLS[currency];
+
+            if (priceState === 'loading') {
+                liveStatus.innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> fetching live price…';
+                liveStatus.title = '';
+            } else if (priceState === 'offline') {
+                liveDot.classList.add('offline');
+                liveStatus.innerHTML = '<i class="fas fa-exclamation-triangle" style="color:#c0392b;"></i> offline · using fallback ' + gradeLabel();
+            } else if (priceState === 'manual') {
+                liveDot.classList.add('amber');
+                const price = parseFloat(fuelPriceSlider.value).toFixed(2);
+                liveStatus.innerHTML = '<i class="fas fa-hand-pointer" style="color:#c07a00;"></i> ' +
+                    gradeLabel() + ' manual · ' + symbol + price +
+                    ' · <a href="#" class="reset-live">reset to live</a>';
+            } else {
+                const stale = lastFetched.stale;
+                if (stale) liveDot.classList.add('amber');
+                const icon = stale
+                    ? '<i class="fas fa-clock" style="color:#c07a00;"></i>'
+                    : '<i class="fas fa-check-circle" style="color:#1a7a3a;"></i>';
+                const price = lastFetched.price != null ? lastFetched.price.toFixed(2) : '—';
+                const rel = lastFetched.rel || 'unknown';
+                liveStatus.innerHTML = icon + ' ' + gradeLabel() + ' ' +
+                    symbol + price + ' · updated ' + rel + (stale ? ' (cached)' : '');
+            }
+        }
+
+        async function fetchLiveFuelPrice(countryCode) {
+            const url = 'https://openvan.camp/api/fuel/prices?country=' +
+                        countryCode + '&source=msp-calculator&_=' + Date.now();
+            const response = await fetch(url, { cache: 'no-store' });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const json = await response.json();
+            const countryData = json.data[countryCode];
+            if (!countryData || !countryData.prices) throw new Error('No price data');
+            return {
+                diesel: countryData.prices.diesel,
+                petrol: countryData.prices.gasoline,
+                currency: countryData.currency,
+                fetchedAt: countryData.fetched_at
+            };
+        }
+
+        let priceRequestSeq = 0;
+
+        async function loadLivePrice() {
+            const seq = ++priceRequestSeq;
+            const requestedCurrency = currency;
+            const requestedFuel = fuelType;
+
+            priceState = 'loading';
+            renderStatus();
+
+            try {
+                const result = await fetchLiveFuelPrice(CURRENCY_COUNTRY[requestedCurrency]);
+                if (seq !== priceRequestSeq) return;
+
+                const price = requestedFuel === 'diesel' ? result.diesel : result.petrol;
+                if (price == null) {
+                    throw new Error('Requested fuel type "' + requestedFuel + '" missing from feed');
+                }
+
+                const clamped = Math.min(Math.max(price, 1.50), 6.00);
+                fuelPriceSlider.value = clamped.toFixed(2);
+
+                const fetchedDate = parseFetchedAt(result.fetchedAt);
+                const rel = formatRelativeTime(fetchedDate) || 'unknown';
+                const ageHours = fetchedDate
+                    ? (Date.now() - fetchedDate.getTime()) / 3600000
+                    : 0;
+                const stale = ageHours > STALE_HOURS;
+
+                lastFetched = { price: price, rel: rel, stale: stale };
+                priceState = 'live';
+                renderStatus();
+
+                if (fetchedDate && !isNaN(fetchedDate)) {
+                    liveStatus.title = 'Provider fetched_at: ' +
+                        fetchedDate.toLocaleString('en-SG', {
+                            timeZone: 'Asia/Singapore',
+                            hour12: false
+                        }) + ' SGT';
+                }
+
+                updateUI();
+            } catch (err) {
+                if (seq !== priceRequestSeq) return;
+                console.warn('Live fuel price fetch failed:', err);
+                fuelPriceSlider.value = FALLBACK_PRICE[requestedCurrency][requestedFuel];
+                lastFetched = { price: null, rel: null, stale: false };
+                priceState = 'offline';
+                renderStatus();
+                updateUI();
+            }
+        }
+
+        // --- Equipment switching ---
+        function applyEquipmentPreset(key) {
+            const preset = EQUIP_PRESETS[key] || EQUIP_PRESETS.custom;
+            const isKm = preset.mode === 'km';
+
+            kmModeGroup.style.display = isKm ? 'block' : 'none';
+            hrModeGroup.style.display = isKm ? 'none' : 'block';
+
+            if (isKm) {
+                distanceSlider.value = preset.distance;
+                fuelConsSlider.value = preset.fuelCons;
+                serviceKmSlider.value = preset.serviceKm;
+            } else {
+                hoursSlider.value = preset.hours;
+                fuelBurnSlider.value = preset.fuelBurn;
+                pmsIntervalSlider.value = preset.pms;
+                sumpSlider.value = preset.sump;
+            }
+
+            if (preset.scenario) {
+                scenario = preset.scenario;
+                presetRow.querySelectorAll('.preset-btn').forEach(function (b) {
+                    b.classList.toggle('active', b.dataset.scenario === scenario);
+                });
+                customSliderWrap.classList.toggle('show', scenario === 'custom');
+                if (SCENARIOS[scenario]) {
+                    wearReductionSlider.value = SCENARIOS[scenario].wear;
+                }
+            }
+            updateUI();
+        }
+
+        // --- Derived EF treatment cost calculation (in SGD before conversion) ---
+        function computeEfAnnualSGD() {
+            const equipKey = equipSelect.value;
+            const preset = EQUIP_PRESETS[equipKey] || EQUIP_PRESETS.custom;
+            const fleetSize = parseInt(fleetSlider.value, 10);
+
+            if (preset.mode === 'km') {
+                const distance = parseFloat(distanceSlider.value);
+                const serviceKm = parseFloat(serviceKmSlider.value);
+                const servicesPerYr = serviceKm > 0 ? (distance / serviceKm) : 0;
+                const costPerServiceSGD = PRICE.efCarBottleSGD;
+                const annualPerUnitSGD = servicesPerYr * costPerServiceSGD;
+                return {
+                    annualTotalSGD: annualPerUnitSGD * fleetSize,
+                    perServiceSGD: costPerServiceSGD,
+                    servicesPerYr: servicesPerYr,
+                    detail: `Car/SUV: 1 × 473ml bottle (S$66.50) per service ÷ ${formatNumber(serviceKm)} km interval × ${formatNumber(distance)} km/yr = ${servicesPerYr.toFixed(2)} services/yr`
+                };
+            } else {
+                const hours = parseFloat(hoursSlider.value);
+                const pms = parseFloat(pmsIntervalSlider.value);
+                const sump = parseFloat(sumpSlider.value);
+                const servicesPerYr = pms > 0 ? (hours / pms) : 0;
+                const litresPerService = sump * PRICE.efDose;
+                const costPerServiceSGD = litresPerService * PRICE.efPailPerLSGD;
+                const annualPerUnitSGD = servicesPerYr * costPerServiceSGD;
+                return {
+                    annualTotalSGD: annualPerUnitSGD * fleetSize,
+                    perServiceSGD: costPerServiceSGD,
+                    servicesPerYr: servicesPerYr,
+                    litresPerService: litresPerService,
+                    detail: `${formatNumber(sump)} L sump × 10% = ${litresPerService.toFixed(2)} L/service × S$83.97/L (19 L pail rate) = S$${costPerServiceSGD.toFixed(2)}/service · ${formatNumber(hours)} HR ÷ ${formatNumber(pms)} HR PMS = ${servicesPerYr.toFixed(2)} services/yr`
+                };
+            }
+        }
+
+        function updateUI() {
+            const equipKey = equipSelect.value;
+            const preset = EQUIP_PRESETS[equipKey] || EQUIP_PRESETS.custom;
+            const isKm = preset.mode === 'km';
+
+            const fleetSize = parseInt(fleetSlider.value, 10);
+            const fuelPrice = parseFloat(fuelPriceSlider.value);
+            const improvement = getImprovementFactor();
+            const maintProvision = parseFloat(maintProvisionSlider.value);
+            const wearReduction = parseFloat(wearReductionSlider.value) / 100;
+
+            const useOverhaul = overhaulToggle.checked;
+            const overhaulCount = parseFloat(overhaulCountSlider.value);
+            const overhaulCost = parseFloat(overhaulCostSlider.value);
+            const overhaulRed = parseFloat(overhaulRedSlider.value) / 100;
+
+            fleetValue.textContent = fleetSize + ' unit' + (fleetSize === 1 ? '' : 's');
+            fuelPriceText.textContent = SYMBOLS[currency] + ' ' + fuelPrice.toFixed(2) + ' / L';
+            improvementValue.textContent = (improvement * 100).toFixed(1) + '%';
+            maintProvisionValue.textContent = SYMBOLS[currency] + ' ' + formatNumber(maintProvision) + ' / yr';
+            wearReductionValue.textContent = (wearReduction * 100).toFixed(0) + '%';
+            overhaulCountValue.textContent = formatNumber(overhaulCount) + ' / yr';
+            overhaulCostValue.textContent = SYMBOLS[currency] + ' ' + formatNumber(overhaulCost);
+            overhaulRedValue.textContent = (overhaulRed * 100).toFixed(0) + '%';
+
+            if (isKm) {
+                distanceValue.textContent = formatNumber(parseFloat(distanceSlider.value)) + ' km';
+                fuelConsValue.textContent = parseFloat(fuelConsSlider.value).toFixed(1) + ' L/100km';
+                serviceKmValue.textContent = formatNumber(parseFloat(serviceKmSlider.value)) + ' km';
+            } else {
+                hoursValue.textContent = formatNumber(parseFloat(hoursSlider.value)) + ' HR';
+                fuelBurnValue.textContent = parseFloat(fuelBurnSlider.value).toFixed(1) + ' L/hr';
+                pmsIntervalValue.textContent = formatNumber(parseFloat(pmsIntervalSlider.value)) + ' HR';
+                sumpValue.textContent = formatNumber(parseFloat(sumpSlider.value)) + ' L';
+            }
+
+            cur1.textContent = SYMBOLS[currency];
+            cur2.textContent = SYMBOLS[currency];
+
+            // Fuel cost
+            let totalFuelCurrent = 0;
+            if (isKm) {
+                const distance = parseFloat(distanceSlider.value);
+                const fuelCons = parseFloat(fuelConsSlider.value);
+                totalFuelCurrent = (distance / 100) * fuelCons * fleetSize;
+            } else {
+                const hours = parseFloat(hoursSlider.value);
+                const fuelBurn = parseFloat(fuelBurnSlider.value);
+                totalFuelCurrent = hours * fuelBurn * fleetSize;
+            }
+
+            const totalCostCurrent = totalFuelCurrent * fuelPrice;
+            const fuelSavedLitres = totalFuelCurrent * improvement;
+            const annualFuelSavings = totalCostCurrent * improvement;
+
+            // Derived EF treatment cost
+            const efInfo = computeEfAnnualSGD();
+            const efAnnualActive = (currency === 'MYR')
+                ? efInfo.annualTotalSGD * fxRateSgdToMyr
+                : efInfo.annualTotalSGD;
+            const annualTreatmentCost = efAnnualActive;
+            const monthlyTreatmentCostFleet = annualTreatmentCost / 12;
+
+            const dispSym = SYMBOLS[currency];
+            const efDisplayTotal = currency === 'MYR'
+                ? 'S$' + formatCurrency(efInfo.annualTotalSGD) + ' × ' + fxRateSgdToMyr.toFixed(3) + ' = ' + dispSym + formatCurrency(efAnnualActive)
+                : dispSym + formatCurrency(efAnnualActive);
+            derivedText.innerHTML =
+                `<div>${efInfo.detail}</div>
+                 <div style="margin-top:0.3rem;"><strong>Annual EF treatment cost (${fleetSize} unit${fleetSize===1?'':'s'}): ${efDisplayTotal}</strong> (≈ ${dispSym}${formatCurrency(efAnnualActive/12)}/mo)</div>
+                 <div style="margin-top:0.25rem; color:#5b7a9a;">Establishment phase: treat at existing service/PMS schedule. Interval extension (2–3×) applies only after stable treated state is reached.</div>`;
+
+            // Wear & overhaul
+            const annualWearSavings = maintProvision * wearReduction * fleetSize;
+            const annualOverhaulSavings = useOverhaul ? (overhaulCount * overhaulCost * overhaulRed) : 0;
+            const totalAnnualSavings = annualFuelSavings + annualWearSavings + annualOverhaulSavings;
+
+            const monthlyNetSavings = (totalAnnualSavings / 12) - monthlyTreatmentCostFleet;
+            const roi = annualTreatmentCost > 0
+                ? ((totalAnnualSavings - annualTreatmentCost) / annualTreatmentCost) * 100
+                : 0;
+            const payback = (totalAnnualSavings > annualTreatmentCost)
+                ? annualTreatmentCost / totalAnnualSavings
+                : Infinity;
+            const co2Tonnes = (fuelSavedLitres * CO2_PER_LITRE) / 1000;
+
+            currentCostEl.textContent = formatCurrency(totalCostCurrent);
+            savingsAmountEl.textContent = formatCurrency(totalAnnualSavings);
+
+            let parts = [
+                'Fuel ' + SYMBOLS[currency] + formatCurrency(annualFuelSavings),
+                'wear ' + SYMBOLS[currency] + formatCurrency(annualWearSavings)
+            ];
+            if (useOverhaul) parts.push('overhaul ' + SYMBOLS[currency] + formatCurrency(annualOverhaulSavings));
+            savingsBreakdownEl.textContent = parts.join(' + ');
+
+            // Monthly net handling
+            const monthlyRounded = Math.round(monthlyNetSavings);
+            const isMonthlyLoss = monthlyRounded < 0;
+            if (isMonthlyLoss) {
+                cur3.textContent = '-' + SYMBOLS[currency];
+                cur3.classList.add('negative');
+                monthlyNetEl.textContent = formatCurrency(Math.abs(monthlyRounded));
+                monthlyNetEl.classList.add('negative');
+                monthlyNetCard.classList.add('loss');
+                monthlyNetLabel.textContent = 'Monthly net loss';
+                monthlyNetSub.textContent = 'EF treatment exceeds savings';
+                monthlyNetSub.classList.add('negative');
+            } else {
+                cur3.textContent = SYMBOLS[currency];
+                cur3.classList.remove('negative');
+                monthlyNetEl.textContent = formatCurrency(monthlyRounded);
+                monthlyNetEl.classList.remove('negative');
+                monthlyNetCard.classList.remove('loss');
+                monthlyNetLabel.textContent = 'Monthly net savings';
+                monthlyNetSub.textContent = 'after derived EF treatment cost';
+                monthlyNetSub.classList.remove('negative');
+            }
+
+            // ROI handling
+            const roiRounded = Math.round(roi);
+            const isRoiLoss = roiRounded < 0;
+            if (isRoiLoss) {
+                roiPercentEl.textContent = '-' + formatNumber(Math.abs(roiRounded), 0);
+                roiPercentEl.classList.add('negative');
+                roiPctSign.style.color = '#c0392b';
+                roiCard.classList.add('loss');
+                roiLabel.textContent = 'Return on investment (net loss)';
+                roiSub.textContent = 'net loss / EF treatment spend';
+                roiSub.classList.add('negative');
+            } else {
+                roiPercentEl.textContent = formatNumber(roiRounded, 0);
+                roiPercentEl.classList.remove('negative');
+                roiPctSign.style.color = '#1a3a8f';
+                roiCard.classList.remove('loss');
+                roiLabel.textContent = 'Return on investment';
+                roiSub.textContent = 'total net / EF treatment spend';
+                roiSub.classList.remove('negative');
+            }
+
+            fuelSavedEl.textContent = formatNumber(fuelSavedLitres);
+            co2ReductionEl.textContent = co2Tonnes.toFixed(1);
+            efCostMetric.textContent = SYMBOLS[currency] + ' ' + formatCurrency(efAnnualActive);
+            wearSavingsEl.textContent = SYMBOLS[currency] + ' ' + formatCurrency(annualWearSavings);
+            paybackPeriodEl.textContent = (!isFinite(payback) || payback > 999)
+                ? '—'
+                : payback.toFixed(1);
+
+            if (useOverhaul) {
+                overhaulMetric.style.display = 'flex';
+                overhaulSavingsEl.textContent = SYMBOLS[currency] + ' ' + formatCurrency(annualOverhaulSavings);
+            } else {
+                overhaulMetric.style.display = 'none';
+            }
+        }
+
+        // Event wiring
+        equipSelect.addEventListener('change', function () {
+            applyEquipmentPreset(equipSelect.value);
+        });
+
+        [
+            distanceSlider, fuelConsSlider, serviceKmSlider,
+            hoursSlider, fuelBurnSlider, pmsIntervalSlider, sumpSlider,
+            fleetSlider, fuelPriceSlider, improvementSlider,
+            maintProvisionSlider, wearReductionSlider,
+            overhaulCountSlider, overhaulCostSlider, overhaulRedSlider
+        ].forEach(function (el) { el.addEventListener('input', updateUI); });
+
+        overhaulToggle.addEventListener('change', function () {
+            overhaulFields.classList.toggle('show', overhaulToggle.checked);
+            updateUI();
+        });
+
+        fuelPriceSlider.addEventListener('input', function () {
+            if (priceState === 'live' && lastFetched.price != null) {
+                const v = parseFloat(fuelPriceSlider.value);
+                if (Math.abs(v - lastFetched.price) > 0.005) {
+                    priceState = 'manual';
+                    renderStatus();
+                }
+            }
+            updateUI();
+        });
+
+        liveStatus.addEventListener('click', function (e) {
+            if (e.target.closest('.reset-live')) {
+                e.preventDefault();
+                loadLivePrice();
+            }
+        });
+
+        presetRow.addEventListener('click', function (e) {
+            const btn = e.target.closest('.preset-btn');
+            if (!btn) return;
+            scenario = btn.dataset.scenario;
+            presetRow.querySelectorAll('.preset-btn').forEach(function (b) {
+                b.classList.remove('active');
+            });
+            btn.classList.add('active');
+            customSliderWrap.classList.toggle('show', scenario === 'custom');
+
+            if (scenario !== 'custom' && SCENARIOS[scenario]) {
+                wearReductionSlider.value = SCENARIOS[scenario].wear;
+            }
+            updateUI();
+        });
+
+        fuelTypeToggle.addEventListener('click', function (e) {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const newFuel = btn.dataset.fuel;
+            if (newFuel === fuelType) return;
+            fuelType = newFuel;
+            fuelTypeToggle.querySelectorAll('button').forEach(function (b) {
+                b.classList.remove('active');
+            });
+            btn.classList.add('active');
+            loadLivePrice();
+        });
+
+        currencyToggle.addEventListener('click', async function (e) {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const newCurrency = btn.dataset.currency;
+            if (newCurrency === currency) return;
+
+            if (newCurrency === 'MYR' && !fxLoaded) {
+                await loadLiveFx();
+            }
+
+            const oldRate = (currency === 'SGD') ? 1 : fxRateSgdToMyr;
+            const newRate = (newCurrency === 'SGD') ? 1 : fxRateSgdToMyr;
+            const ratio = newRate / oldRate;
+
+            const convertSlider = function (slider) {
+                const converted = Math.round(parseFloat(slider.value) * ratio);
+                slider.value = Math.min(
+                    Math.max(converted, parseFloat(slider.min)),
+                    parseFloat(slider.max)
+                );
+            };
+
+            convertSlider(maintProvisionSlider);
+            convertSlider(overhaulCostSlider);
+
+            currency = newCurrency;
+            currencyToggle.querySelectorAll('button').forEach(function (b) {
+                b.classList.remove('active');
+            });
+            btn.classList.add('active');
+            updateFxNote();
+
+            await loadLivePrice();
+        });
+
+        // Init
+        customSliderWrap.classList.remove('show');
+        overhaulFields.classList.remove('show');
+        applyEquipmentPreset('pilot');
+        updateFxNote();
+        loadLiveFx().then(function () {
+            updateUI();
+        });
+        loadLivePrice();
+    })();
+</script>
+</body>
+</html>

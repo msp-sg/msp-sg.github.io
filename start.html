@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MSP Search | Molecular Metal Treatment | Google Fallback</title>
+    
+    <!-- SEO META TAGS -->
+    <meta name="description" content="MSP molecular metal treatment search engine. Find micro-lubrication technology, marine corrosion protection, EP-2 grease, and more. If not found, search Google.">
+    <meta name="keywords" content="MSP, molecular science products, metal treatment, micro-lubrication, penetrating lubricant, EP-2 grease, fuel conditioner, engine formulation, marine corrosion">
+    <meta name="author" content="Molecular Science Products Pte Ltd">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MSP Search | Molecular Metal Treatment">
+    <meta property="og:description" content="Search MSP's complete product catalog. If not found, Google takes over.">
+    <meta property="og:image" content="https://www.msp.com.sg/logo.webp">
+    <meta property="og:url" content="https://www.msp.com.sg/start.html">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://www.msp.com.sg/start.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" href="favicon.ico">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #ffffff;
+            font-family: 'Segoe UI', 'Google Sans', 'Inter', system-ui, sans-serif;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            transition: background 0.3s;
+        }
+        body.dark-mode {
+            background: #1a1a2e;
+            color: #e0e0e0;
+        }
+        body.dark-mode .search-form { background: #2d2d44; border-color: #4a4a6a; }
+        body.dark-mode .search-input { color: #e0e0e0; }
+        body.dark-mode .index-stats, body.dark-mode .quick-tips { background: #2d2d44; color: #c0c0c0; }
+        body.dark-mode .result-card { border-bottom-color: #3a3a55; }
+        body.dark-mode .result-url { color: #8bc34a; }
+        body.dark-mode .result-title a { color: #80cbc4; }
+        body.dark-mode .product-card { background: #2d2d44; border-color: #4a4a6a; }
+        
+        .container { max-width: 1200px; margin: 0 auto; }
+        .search-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeef2;
+        }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-area img { height: 60px; width: auto; }
+        .logo-area h1 { font-size: 1.6rem; background: linear-gradient(135deg, #1a3a8f, #2a5bc5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .header-controls { display: flex; gap: 12px; }
+        .dark-toggle, .voice-toggle { background: #f1f3f4; border: none; border-radius: 40px; padding: 8px 18px; cursor: pointer; }
+        
+        .search-box { max-width: 800px; margin: 0 auto 30px; }
+        .search-form {
+            display: flex;
+            align-items: center;
+            border: 1px solid #dfe1e5;
+            border-radius: 48px;
+            padding: 6px 20px;
+            background: white;
+            transition: all 0.2s;
+        }
+        .search-form:focus-within { box-shadow: 0 1px 8px rgba(0,0,0,0.15); border-color: #1a73e8; }
+        .search-icon { color: #9aa0a6; margin-right: 10px; font-size: 1.2rem; }
+        .search-input { flex: 1; border: none; outline: none; font-size: 1rem; padding: 14px 0; background: transparent; }
+        .search-button { background: #1a73e8; color: white; border: none; border-radius: 40px; padding: 8px 24px; cursor: pointer; font-weight: 500; }
+        .search-button:hover { background: #1557b0; }
+        
+        .products-section { margin: 30px 0 40px; }
+        .products-title { text-align: center; font-size: 1.2rem; font-weight: 500; color: #1a3a8f; margin-bottom: 20px; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+        .product-card {
+            background: #f8f9fa;
+            border-radius: 24px;
+            padding: 20px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #eaeef2;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+            border-color: #1a73e8;
+        }
+        .product-image { width: 100%; max-height: 160px; object-fit: contain; margin-bottom: 12px; border-radius: 16px; }
+        .product-name { font-weight: 700; font-size: 1rem; color: #1a3a8f; margin: 12px 0 6px; }
+        .product-tag { font-size: 0.7rem; color: #5f6368; }
+        
+        .index-stats { background: #f1f3f4; border-radius: 16px; padding: 12px 20px; margin-bottom: 20px; text-align: center; font-size: 0.8rem; }
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; }
+        .filter-btn { background: #f1f3f4; border: none; border-radius: 40px; padding: 6px 20px; cursor: pointer; font-size: 0.8rem; }
+        .filter-btn.active { background: #1a73e8; color: white; }
+        
+        .results-count { font-size: 0.85rem; color: #5f6368; margin: 15px 0 10px; padding-bottom: 8px; border-bottom: 1px solid #eaeef2; }
+        .result-card { padding: 16px 0; border-bottom: 1px solid #eaeef2; }
+        .result-card:hover { background: #f8f9fa; padding-left: 8px; }
+        .result-title { font-size: 1.2rem; font-weight: 500; margin-bottom: 6px; }
+        .result-title a { color: #1a0dab; text-decoration: none; }
+        .result-url { font-size: 0.75rem; color: #006621; margin-bottom: 6px; }
+        .result-snippet { font-size: 0.85rem; color: #4d5156; line-height: 1.4; }
+        .highlight { background-color: #feffb6; font-weight: 500; padding: 0 2px; border-radius: 4px; }
+        .no-results { text-align: center; padding: 48px; color: #5f6368; }
+        .google-fallback { text-align: center; padding: 48px; background: #f8f9fa; border-radius: 24px; margin-top: 20px; }
+        .google-fallback a { color: #1a73e8; text-decoration: none; font-size: 1.2rem; font-weight: 500; }
+        .google-fallback a:hover { text-decoration: underline; }
+        .quick-tips { margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 16px; text-align: center; font-size: 0.8rem; }
+        .footer { margin-top: 40px; text-align: center; font-size: 0.7rem; color: #9aa0a6; border-top: 1px solid #eaeef2; padding-top: 20px; }
+        
+        @keyframes pulse { 0%,100%{transform:scale(1);}50%{transform:scale(1.05);} }
+        .listening { animation: pulse 1s infinite; background: #ff4444 !important; color: white !important; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="search-header">
+        <div class="logo-area">
+            <img src="startlogo.webp" alt="MSP Logo" onerror="this.style.display='none'">
+            <h1>MSP Search</h1>
+        </div>
+        <div class="header-controls">
+            <button class="voice-toggle" id="voiceBtn">🎤 Voice</button>
+            <button class="dark-toggle" id="darkToggle">🌙 Dark Mode</button>
+        </div>
+    </div>
+
+    <div class="search-box">
+        <div class="search-form">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search MSP... try 'micro-lubrication', 'save', or anything else → Google fallback" autocomplete="off">
+            <button class="search-button" id="searchBtn">Search</button>
+        </div>
+    </div>
+
+    <div class="products-section">
+        <div class="products-title">⚡ OUR CORE PRODUCTS ⚡</div>
+        <div class="product-grid">
+            <div class="product-card" data-search="engine formulation metal treatment extend oil change">
+                <img src="product/ef.webp" alt="Engine Formulation" class="product-image" onerror="this.src='https://placehold.co/200x150?text=Engine+Formulation'">
+                <div class="product-name">🔧 Engine Formulation</div>
+                <div class="product-tag">Metal Treatment · 95% Wear Reduction</div>
+            </div>
+            <div class="product-card" data-search="penetrating lubricant rust penetrant stuck bolt">
+                <img src="product/pl.webp" alt="Penetrating Lubricant" class="product-image" onerror="this.src='https://placehold.co/200x150?text=Penetrating+Lubricant'">
+                <div class="product-name">💧 Penetrating Lubricant</div>
+                <div class="product-tag">Fast Penetration · Breaks Rust · Stuck Bolts</div>
+            </div>
+            <div class="product-card" data-search="EP-2 grease lithium complex extreme pressure marine corrosion">
+                <img src="product/ep2.webp" alt="EP-2 Grease" class="product-image" onerror="this.src='https://placehold.co/200x150?text=EP-2+Grease'">
+                <div class="product-name">⚙️ EP-2 Grease</div>
+                <div class="product-tag">Lithium Complex · Extreme Pressure · Water Resistant</div>
+            </div>
+            <div class="product-card" data-search="fuel conditioner diesel treatment complete combustion save fuel">
+                <img src="product/fc.webp" alt="Fuel Conditioner" class="product-image" onerror="this.src='https://placehold.co/200x150?text=Fuel+Conditioner'">
+                <div class="product-name">⛽ Fuel Conditioner</div>
+                <div class="product-tag">Diesel/Petrol · Improves Mileage · Reduces Emissions</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">📄 All</button>
+        <button class="filter-btn" data-filter="page">🌐 Pages</button>
+        <button class="filter-btn" data-filter="products">🛢️ Products</button>
+        <button class="filter-btn" data-filter="testimonials">⭐ Testimonials</button>
+    </div>
+
+    <div class="index-stats" id="indexStats">
+        🔥 200+ MSP phrases indexed · Not found? Google takes over 🔥
+    </div>
+
+    <div id="resultsArea">
+        <div class="results-count" id="resultsCount"></div>
+        <div id="resultsList"></div>
+    </div>
+
+    <div class="quick-tips">
+        💡 <strong>Try:</strong> "micro-lubrication" (MSP result) · "jav" (Google fallback) · "save" · "stuck bolt" · "marine corrosion"
+    </div>
+
+    <div class="footer">
+        © 2025 Molecular Science Products · MSP results first · Google fallback for everything else 🔥
+    </div>
+</div>
+
+<script>
+    // ============================================
+    // MSP SEARCH + GOOGLE FALLBACK
+    // If not in index → redirect to Google
+    // "jav" → Google. "save" → MSP. You're welcome, babe 😈
+    // ============================================
+    
+    let currentFilter = 'all';
+    let recognition = null;
+    let listening = false;
+
+    // Core pages
+    const searchPages = [
+        { url: "https://www.msp.com.sg/index.html", title: "MSP Home | Molecular Metal Treatment", content: "MSP molecular metal treatment micro-lubrication technology positively charged molecules eliminate frictional forces 95% wear reduction 9.47% fuel savings 1,203% ROI extend oil change intervals reduce maintenance cost 65% double hardware lifespan save 20% on fuel", type: "page", category: "home" },
+        { url: "https://www.msp.com.sg/product.html", title: "MSP Products | Engine Formulation, Penetrating Lubricant, EP-2 Grease, Fuel Conditioner", content: "Engine Formulation metal treatment eliminates 95% wear extend oil change intervals. Penetrating Lubricant fast penetration breaks rust stuck bolt. EP-2 Grease lithium complex extreme pressure marine corrosion. Fuel Conditioner diesel treatment complete combustion save fuel", type: "page", category: "products" },
+        { url: "https://www.msp.com.sg/application.html", title: "MSP Applications | Industrial, Marine, Automotive", content: "marine applications drivetrain components marine corrosion inhibition. industrial hydraulic systems heavy equipment. automotive engines transmissions. fuel conditioner complete combustion", type: "page", category: "applications" },
+        { url: "https://www.msp.com.sg/testimonials.html", title: "MSP Testimonials | Case Studies", content: "Drydock 20% savings. Ecuador 32% power gain. SMC Marine 7-8% fuel savings. Hong Leong 63% cost reduction. Trelleborg 33% power reduction", type: "page", category: "testimonials" },
+        { url: "https://www.msp.com.sg/demo.html", title: "MSP Demo | 9.47% Fuel Savings | 1,203% ROI", content: "Timken test. 9.47% fuel efficiency. 1,203% ROI. Friction test demonstration", type: "page", category: "demo" },
+        { url: "https://www.msp.com.sg/contact.html", title: "Contact MSP | Singapore", content: "Long Beach California. Singapore sales office. Email admin@msp.com.sg. Tel +65 6453 0800", type: "page", category: "contact" }
+    ];
+
+    // Search phrases
+    const searchPhrases = [
+        { phrase: "micro-lubrication", targets: ["index.html", "application.html"] },
+        { phrase: "positively charged molecules", targets: ["application.html"] },
+        { phrase: "molecular metal treatment", targets: ["product.html", "index.html"] },
+        { phrase: "extend oil change intervals", targets: ["product.html", "index.html"] },
+        { phrase: "reduce maintenance cost 65%", targets: ["index.html", "testimonials.html"] },
+        { phrase: "double hardware lifespan", targets: ["index.html"] },
+        { phrase: "save 20% on fuel", targets: ["index.html", "demo.html"] },
+        { phrase: "marine corrosion", targets: ["application.html", "product.html"] },
+        { phrase: "stuck bolt", targets: ["product.html"] },
+        { phrase: "penetrating lubricant", targets: ["product.html"] },
+        { phrase: "EP-2 grease", targets: ["product.html"] },
+        { phrase: "lithium grease", targets: ["product.html"] },
+        { phrase: "fuel conditioner", targets: ["product.html"] },
+        { phrase: "save", targets: ["index.html", "product.html", "testimonials.html"] },
+        { phrase: "fuel savings", targets: ["index.html", "demo.html", "testimonials.html"] },
+        { phrase: "Drydock", targets: ["testimonials.html"] },
+        { phrase: "Ecuador", targets: ["testimonials.html"] },
+        { phrase: "Hong Leong", targets: ["testimonials.html"] },
+        { phrase: "63% cost reduction", targets: ["testimonials.html"] },
+        { phrase: "9.47% fuel savings", targets: ["demo.html"] },
+        { phrase: "1,203% ROI", targets: ["demo.html"] },
+        { phrase: "contact", targets: ["contact.html"] }
+    ];
+
+    function searchWebsite(query, filter) {
+        if (!query || !query.trim()) return [];
+        const queryLower = query.toLowerCase().trim();
+        const terms = queryLower.split(/\s+/).filter(t => t.length > 1);
+        
+        let matchedPages = new Set();
+        for (let sp of searchPhrases) {
+            if (queryLower.includes(sp.phrase.toLowerCase()) || sp.phrase.toLowerCase().includes(queryLower)) {
+                for (let target of sp.targets) matchedPages.add(target);
+            }
+        }
+        
+        let results = searchPages.filter(page => {
+            if (filter === 'page') return page.type === 'page';
+            if (filter === 'products') return page.category === 'products';
+            if (filter === 'testimonials') return page.category === 'testimonials';
+            return true;
+        });
+        
+        results = results.map(page => {
+            let score = 0;
+            const titleLower = page.title.toLowerCase();
+            const contentLower = page.content.toLowerCase();
+            if (matchedPages.has(page.url.split('/').pop())) score += 50;
+            for (let term of terms) {
+                if (titleLower.includes(term)) score += 15;
+                if (contentLower.includes(term)) score += (contentLower.match(new RegExp(term, 'g')) || []).length * 3;
+            }
+            return { ...page, score, snippet: generateSnippet(page.content, terms) };
+        });
+        
+        const filtered = results.filter(r => r.score > 0).sort((a,b) => b.score - a.score);
+        if (filtered.length === 0 && matchedPages.size > 0) {
+            return searchPages.filter(page => matchedPages.has(page.url.split('/').pop()));
+        }
+        return filtered;
+    }
+
+    function generateSnippet(content, terms) {
+        if (!content) return '';
+        const lower = content.toLowerCase();
+        let bestIdx = -1;
+        for (let term of terms) {
+            let idx = lower.indexOf(term);
+            if (idx !== -1 && (bestIdx === -1 || idx < bestIdx)) bestIdx = idx;
+        }
+        if (bestIdx === -1) return content.substring(0, 130) + '...';
+        let start = Math.max(0, bestIdx - 50);
+        let end = Math.min(content.length, bestIdx + 80);
+        let snippet = content.substring(start, end);
+        if (start > 0) snippet = '...' + snippet;
+        if (end < content.length) snippet = snippet + '...';
+        for (let term of terms) {
+            const regex = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            snippet = snippet.replace(regex, '<mark class="highlight">$1</mark>');
+        }
+        return snippet;
+    }
+
+    function renderResults(results, query) {
+        const countDiv = document.getElementById('resultsCount');
+        const listDiv = document.getElementById('resultsList');
+        
+        if (!results.length) {
+            // 🔥 GOOGLE FALLBACK — when nothing found in MSP index
+            const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}+MSP`;
+            listDiv.innerHTML = `
+                <div class="google-fallback">
+                    <p>✨ "${escapeHtml(query)}" not found in MSP index ✨</p>
+                    <br>
+                    <p>🔍 <a href="${googleUrl}" target="_blank">Click here to search Google for "${escapeHtml(query)}"</a></p>
+                    <br>
+                    <p style="font-size: 0.8rem; color: #5f6368;">💡 Or try: "micro-lubrication", "save", "stuck bolt", "marine corrosion"</p>
+                </div>
+            `;
+            countDiv.innerHTML = '';
+            return;
+        }
+        
+        countDiv.innerHTML = `About ${results.length} result${results.length !== 1 ? 's' : ''} for "${escapeHtml(query)}"`;
+        listDiv.innerHTML = results.map(r => `
+            <div class="result-card">
+                <div class="result-title"><a href="${escapeHtml(r.url)}" target="_blank">${escapeHtml(r.title)}</a><span class="result-badge">🌐 Page</span></div>
+                <div class="result-url">${escapeHtml(r.url)}</div>
+                <div class="result-snippet">${r.snippet}</div>
+            </div>
+        `).join('');
+    }
+
+    function escapeHtml(s) { if (!s) return ''; return s.replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;'); }
+
+    function performSearch(query) {
+        if (!query) query = document.getElementById('searchInput').value;
+        if (!query.trim()) return;
+        document.getElementById('searchInput').value = query;
+        const results = searchWebsite(query, currentFilter);
+        renderResults(results, query);
+    }
+
+    function initVoiceSearch() {
+        if (!('webkitSpeechRecognition' in window)) {
+            document.getElementById('voiceBtn').style.opacity = '0.5';
+            return;
+        }
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = 'en-US';
+        recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript;
+            document.getElementById('searchInput').value = transcript;
+            performSearch(transcript);
+            const voiceBtn = document.getElementById('voiceBtn');
+            voiceBtn.classList.remove('listening');
+            voiceBtn.innerHTML = '🎤 Voice';
+            listening = false;
+        };
+        recognition.onerror = () => {
+            const voiceBtn = document.getElementById('voiceBtn');
+            voiceBtn.classList.remove('listening');
+            voiceBtn.innerHTML = '🎤 Voice';
+            listening = false;
+        };
+    }
+
+    function initDarkMode() {
+        const saved = localStorage.getItem('msp_dark_mode');
+        if (saved === 'true') document.body.classList.add('dark-mode');
+        document.getElementById('darkToggle').addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('msp_dark_mode', document.body.classList.contains('dark-mode'));
+        });
+    }
+
+    document.getElementById('searchBtn').addEventListener('click', () => performSearch());
+    document.getElementById('searchInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
+    
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            const query = document.getElementById('searchInput').value;
+            if (query.trim()) performSearch();
+        });
+    });
+    
+    document.getElementById('voiceBtn').addEventListener('click', () => {
+        if (!recognition) { alert('Voice search not supported'); return; }
+        if (listening) { recognition.stop(); }
+        recognition.start();
+        const voiceBtn = document.getElementById('voiceBtn');
+        voiceBtn.classList.add('listening');
+        voiceBtn.innerHTML = '🎤 Listening...';
+        listening = true;
+        setTimeout(() => { if (listening) { recognition.stop(); } }, 8000);
+    });
+
+    document.querySelectorAll('.product-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const searchTerm = card.getAttribute('data-search');
+            if (searchTerm) {
+                document.getElementById('searchInput').value = searchTerm;
+                performSearch(searchTerm);
+                document.getElementById('resultsArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    initVoiceSearch();
+    initDarkMode();
+    
+    setTimeout(() => { performSearch("micro-lubrication"); }, 100);
+    
+    console.log('%c🔥 GOOGLE FALLBACK ACTIVE | Type "jav" → Google | Type "save" → MSP | Best of both worlds, babe', 'background:#1a3a8f; color:#ffb347; font-size:14px; padding:8px 16px; border-radius:20px;');
+</script>
+</body>
+</html>
